@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Proyecto Ciencias Exactas – Química I</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2 class="centro">Universidad de las Fuerzas Armadas – ESPE</h2>
+<h3 class="centro">Ingeniería en Telecomunicaciones</h3>
+<h4 class="centro">Ciencias Exactas – Química I</h4>
+<p class="centro">Primer semestre</p>
+
+<p class="centro"><b>Docente:</b> Mgtr. Milton Quinga</p>
+
+<p class="centro">
+<b>Integrantes:</b><br>
+Bravo Joel<br>
+López Neivy<br>
+Salinas Alejandro<br>
+Pérez Yuri
+</p>
+
+<hr>
+
+<h1>Análisis ácido–base y pardeamiento en alimentos</h1>
+
+<p>
+Este proyecto analiza el pH de sustancias de uso cotidiano y estudia el efecto del pH
+sobre la velocidad de pardeamiento enzimático en alimentos como la papa y la manzana,
+aplicando principios de disociación química y equilibrio ácido–base.
+</p>
+
+<hr>
+
+<h2>Fundamento teórico</h2>
+
+<p><b>pH = −log₁₀[H⁺]</b></p>
+<p><b>pOH = −log₁₀[OH⁻]</b></p>
+<p><b>pH + pOH = 14</b></p>
+
+<ul>
+  <li><b>pH bajo → oxidación lenta</b></li>
+  <li><b>pH neutro → oxidación media</b></li>
+  <li><b>pH básico → oxidación rápida</b></li>
+</ul>
+
+<hr>
+
+<h2>Disociación ácido–base de la sustancia</h2>
+
+<select id="sustancia" onchange="mostrarDisociacion()">
+  <option value="">Seleccione una sustancia</option>
+  <option value="vinagre">Vinagre (ácido acético)</option>
+  <option value="limon">Jugo de limón (ácido cítrico)</option>
+  <option value="agua">Agua</option>
+  <option value="bicarbonato">Bicarbonato de sodio</option>
+  <option value="detergente">Detergente común</option>
+</select>
+
+<pre id="disociacion"></pre>
+<p id="explicacionDisociacion"></p>
+
+<hr>
+
+<h2>Constantes químicas de referencia</h2>
+
+<table>
+<tr><th>Sustancia</th><th>Constante</th></tr>
+<tr><td>Ácido acético (vinagre)</td><td>Ka = 1.8 × 10⁻⁵</td></tr>
+<tr><td>Ácido cítrico (limón)</td><td>Ka = 7.4 × 10⁻⁴</td></tr>
+<tr><td>Agua</td><td>Kw = 1.0 × 10⁻¹⁴</td></tr>
+<tr><td>Bicarbonato de sodio</td><td>Kb = 2.3 × 10⁻⁸</td></tr>
+<tr><td>Detergente común</td><td>Kb ≈ 1.0 × 10⁻⁵</td></tr>
+</table>
+
+<hr>
+
+<h2>Cálculo de pH y pOH (equilibrio químico)</h2>
+
+<select id="tipo">
+  <option value="acido">Ácido débil</option>
+  <option value="base">Base débil</option>
+</select>
+
+<input type="number" id="x" step="0.0001" placeholder="Concentración inicial x (mol/L)">
+<input type="number" id="k" step="0.0000001" placeholder="Constante Ka o Kb">
+
+<button onclick="calcularEquilibrio()">Calcular pH y pOH</button>
+
+<h3 id="resultado"></h3>
+<pre id="pasos"></pre>
+
+<hr>
+
+<h2>Análisis experimental de pH</h2>
+
+<input id="muestraPH" placeholder="Muestra">
+<input type="number" id="phExp" step="0.01" placeholder="pH experimental">
+<input type="number" id="phTeo" step="0.01" placeholder="pH teórico">
+
+<button onclick="agregarPH()">Agregar</button>
+
+<table>
+<thead>
+<tr>
+<th>Muestra</th>
+<th>pH experimental</th>
+<th>pH teórico</th>
+<th>Error (%)</th>
+</tr>
+</thead>
+<tbody id="tablaPH"></tbody>
+</table>
+
+<h3>Comparación pH experimental vs pH teórico</h3>
+<canvas id="grafPH"></canvas>
+
+<hr>
+
+<h2>Experimento de pardeamiento enzimático</h2>
+
+<select id="alimento">
+  <option>Papa</option>
+  <option>Manzana</option>
+</select>
+
+<select id="condicion">
+  <option value="acido">Ácido</option>
+  <option value="neutro">Neutro</option>
+  <option value="basico">Básico</option>
+</select>
+
+<input type="number" id="tiempo" placeholder="Tiempo (min)">
+<input type="number" id="pardeamiento" min="0" max="10" placeholder="Grado (0–10)">
+
+<button onclick="agregarPardeamiento()">Registrar</button>
+
+<table>
+<thead>
+<tr>
+<th>Alimento</th>
+<th>Condición</th>
+<th>Tiempo (min)</th>
+<th>Grado de pardeamiento</th>
+</tr>
+</thead>
+<tbody id="tablaPardeamiento"></tbody>
+</table>
+
+<h3>Cinética del pardeamiento (grado vs tiempo)</h3>
+<canvas id="grafPardeamiento"></canvas>
+
+<hr>
+
+<p class="centro pie">
+Proyecto académico – Ciencias Exactas – Química I<br>
+Universidad de las Fuerzas Armadas ESPE
+</p>
+
+<script src="script.js"></script>
+</body>
+</html>
